@@ -1,0 +1,10 @@
+{
+ "generated_at": "2026-12-27T22:39:05Z",
+ "by": "demo",
+ "tool": "Vanetza certify",
+ "lifetimes": {
+  "root_days": 4400,
+  "aa_days": 4020,
+  "at_days": 3650
+ }
+}

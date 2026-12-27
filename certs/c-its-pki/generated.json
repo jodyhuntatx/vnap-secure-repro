@@ -1,0 +1,13 @@
+{
+ "generated_at": "2026-12-27T22:39:14Z",
+ "by": "demo",
+ "tool": "C-ITS-PKI",
+ "lifetimes": {
+  "root_years": 12,
+  "tlm_years": 12,
+  "ea_years": 11,
+  "aa_years": 11,
+  "at_hours": 65535
+ },
+ "cits_pki": "7b70d8f"
+}

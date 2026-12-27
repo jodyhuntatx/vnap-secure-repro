@@ -1,0 +1,18 @@
+# TODO before release: the paper's title, all authors, and the journal details once published
+cff-version: 1.2.0
+message: "If you use this testbed or its results, please cite the paper."
+title: "VNAP-Secure: testbed, experiment plans and published results"
+type: software
+version: "1.0"
+license: Apache-2.0
+repository-code: "https://github.com/jodyhuntatx/vnap-secure-repro"
+authors:
+  - family-names: Hunt
+    given-names: Jody
+preferred-citation:
+  type: article
+  title: "TODO: paper title"
+  journal: "Vehicular Communications"
+  authors:
+    - family-names: Hunt
+      given-names: Jody

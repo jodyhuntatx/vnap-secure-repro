@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# new simulations, re-analyses and redrawn figures (the published results are in reference-results/)
+runs/
+scripts/figures/.venv/
+certs/.regen-*/
+certs/.regen.lock

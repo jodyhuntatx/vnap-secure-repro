@@ -1,0 +1,173 @@
+432 run(s); 95 % intervals from 2000 bootstrap resamples over seeds
+
+condition v12-equal: baseline 12 run(s), stale share 0.0 [0.0, 0.0] %, conflict exposure share 18.2 [14.4, 22.0] %
+  frontier on tracking success and stale share: the conflict exposure share is reported but not used (fewest encounters in a cell: 168, below 200)
+  policy                         runs attacker       tracking success         chance (guess)          stale share %    conflict exposure % encounters  warnings
+  trigger-periodic-30_silence-none *   12       A0      0.76 [0.74, 0.78]      0.09 [0.09, 0.10]         0.0 [0.0, 0.0]      17.7 [13.8, 21.5]        168  ok
+  trigger-periodic-30_silence-3-13   12       A0      0.32 [0.31, 0.34]      0.08 [0.08, 0.08]      24.2 [23.8, 24.6]      39.8 [35.7, 44.2]        170  ok
+  trigger-mixzone-min2_silence-3-13 *   12    guess      0.27 [0.26, 0.28]      0.27 [0.26, 0.28]      10.5 [10.2, 10.9]      41.1 [32.7, 50.3]        168  ok
+  trigger-mixzone-min2_silence-6-12 *   12    guess      0.24 [0.23, 0.25]      0.24 [0.23, 0.25]      12.0 [11.6, 12.3]      43.2 [34.9, 52.2]        169  ok
+  trigger-dynamic_silence-6-12     12       A0      0.23 [0.21, 0.26]      0.12 [0.11, 0.12]      23.4 [23.2, 23.7]      41.1 [37.9, 44.9]        173  ok
+  * on the frontier (no other policy better on one primary measure and worse on none, beyond chance)
+  frontier, primary: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, tracking and stale share: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, tracking and conflict exposure share: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-6-12, trigger-dynamic_silence-6-12
+  frontier, attacker A0: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, attacker guess: trigger-periodic-30_silence-none, trigger-periodic-30_silence-3-13
+  precision: every frontier policy within +/- 0.1 (tracking success), +/- 0.02 (stale share)
+  secondary (mean [95 % interval]):
+    conflict exposure (s): trigger-periodic-30_silence-none 45.1 [33.5, 58.1]; trigger-periodic-30_silence-3-13 110.3 [78.0, 145.5]; trigger-mixzone-min2_silence-3-13 103.3 [78.1, 130.5]; trigger-mixzone-min2_silence-6-12 109.3 [84.5, 136.6]; trigger-dynamic_silence-6-12 114.6 [83.7, 147.0]; baseline 46.7 [34.9, 59.9]
+    conflicts missed: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 2.6 [1.5, 3.9]; trigger-mixzone-min2_silence-3-13 2.5 [1.7, 3.3]; trigger-mixzone-min2_silence-6-12 3.3 [2.2, 4.3]; trigger-dynamic_silence-6-12 3.0 [2.1, 4.2]; baseline 0.0 [0.0, 0.0]
+    encounters: trigger-periodic-30_silence-none 14.0 [11.3, 16.7]; trigger-periodic-30_silence-3-13 14.2 [11.3, 17.1]; trigger-mixzone-min2_silence-3-13 14.0 [11.4, 16.6]; trigger-mixzone-min2_silence-6-12 14.1 [11.3, 16.6]; trigger-dynamic_silence-6-12 14.4 [11.4, 17.3]; baseline 14.3 [11.4, 17.1]
+    warnings lost: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 235.0 [205.0, 267.0]; trigger-mixzone-min2_silence-3-13 95.0 [76.0, 118.0]; trigger-mixzone-min2_silence-6-12 90.0 [69.0, 112.0]; trigger-dynamic_silence-6-12 166.0 [145.0, 185.0]; baseline 0.0 [0.0, 0.0]
+    warnings delayed: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 2096.7 [2022.8, 2175.5]; trigger-mixzone-min2_silence-3-13 921.6 [876.8, 967.6]; trigger-mixzone-min2_silence-6-12 1021.8 [998.0, 1050.8]; trigger-dynamic_silence-6-12 2004.8 [1960.9, 2055.8]; baseline 0.0 [0.0, 0.0]
+    delivery ratio: trigger-periodic-30_silence-none 1.0 [1.0, 1.0]; trigger-periodic-30_silence-3-13 0.8 [0.8, 0.8]; trigger-mixzone-min2_silence-3-13 0.9 [0.9, 0.9]; trigger-mixzone-min2_silence-6-12 0.9 [0.9, 0.9]; trigger-dynamic_silence-6-12 0.8 [0.8, 0.8]; baseline 1.0 [1.0, 1.0]
+    reception gap (ms): trigger-periodic-30_silence-none 496.3 [488.8, 504.0]; trigger-periodic-30_silence-3-13 8407.1 [8335.2, 8483.0]; trigger-mixzone-min2_silence-3-13 8431.5 [8259.5, 8590.9]; trigger-mixzone-min2_silence-6-12 9493.9 [9399.9, 9576.7]; trigger-dynamic_silence-6-12 9428.7 [9380.2, 9475.2]
+    position error p95, extended (m): trigger-periodic-30_silence-none 1.6 [1.6, 1.7]; trigger-periodic-30_silence-3-13 64.1 [61.2, 68.9]; trigger-mixzone-min2_silence-3-13 70.8 [66.9, 74.1]; trigger-mixzone-min2_silence-6-12 66.3 [64.7, 67.9]; trigger-dynamic_silence-6-12 59.7 [57.7, 61.4]
+    longest time followed (s): trigger-periodic-30_silence-none 418.8 [370.4, 467.8]; trigger-periodic-30_silence-3-13 148.1 [131.8, 166.8]; trigger-mixzone-min2_silence-3-13 311.1 [235.0, 404.0]; trigger-mixzone-min2_silence-6-12 286.9 [210.3, 386.9]; trigger-dynamic_silence-6-12 151.2 [138.8, 164.2]; baseline 627.7 [614.4, 644.0]
+    synchronized changes: trigger-periodic-30_silence-none 1.0 [1.0, 1.0]; trigger-periodic-30_silence-3-13 1.0 [1.0, 1.0]; trigger-mixzone-min2_silence-3-13 0.7 [0.6, 0.7]; trigger-mixzone-min2_silence-6-12 0.7 [0.6, 0.7]; trigger-dynamic_silence-6-12 0.8 [0.7, 0.8]
+  seeds per policy for 95 % intervals within +/- 0.1 (tracking success), +/- 0.02 (stale share), +/- 0.05 (conflict exposure share) (tracking: the strongest attacker and each alone): trigger-periodic-30_silence-none 9 (conflict exposure share, sd 0.074), trigger-periodic-30_silence-3-13 10 (conflict exposure share, sd 0.077), trigger-mixzone-min2_silence-3-13 42 (conflict exposure share, sd 0.164), trigger-mixzone-min2_silence-6-12 40 (conflict exposure share, sd 0.160), trigger-dynamic_silence-6-12 7 (conflict exposure share, sd 0.063); settled: 42
+
+condition v12-spread: baseline 12 run(s), stale share 0.0 [0.0, 0.0] %, conflict exposure share 15.3 [14.1, 16.5] %
+  frontier on tracking success, stale share and conflict exposure share
+  policy                         runs attacker       tracking success         chance (guess)          stale share %    conflict exposure % encounters  warnings
+  trigger-periodic-30_silence-none *   12       A0      0.73 [0.71, 0.75]      0.09 [0.09, 0.10]         0.0 [0.0, 0.0]      15.4 [14.3, 16.5]        352  ok
+  trigger-periodic-30_silence-3-13   12       A0      0.28 [0.27, 0.30]      0.08 [0.08, 0.08]      24.1 [23.7, 24.6]      35.0 [33.3, 36.7]        351  ok
+  trigger-mixzone-min2_silence-3-13 *   12    guess      0.27 [0.25, 0.28]      0.27 [0.26, 0.28]      10.8 [10.5, 11.2]      33.9 [29.9, 38.1]        358  ok
+  trigger-mixzone-min2_silence-6-12 *   12    guess      0.22 [0.21, 0.23]      0.22 [0.21, 0.23]      12.5 [12.3, 12.7]      35.5 [31.2, 39.7]        350  ok
+  trigger-dynamic_silence-6-12     12       A0      0.23 [0.21, 0.24]      0.11 [0.11, 0.12]      24.0 [23.7, 24.4]      40.6 [38.9, 42.4]        355  ok
+  * on the frontier (no other policy better on one primary measure and worse on none, beyond chance)
+  frontier, primary: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, TTC 3 s: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, TTC 5 s: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, stale 0.5 s: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, stale 2.0 s: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, tracking and stale share: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, tracking and conflict exposure share: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, attacker A0: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, attacker guess: trigger-periodic-30_silence-none, trigger-periodic-30_silence-3-13
+  precision: every frontier policy within +/- 0.1 (tracking success), +/- 0.02 (stale share), +/- 0.05 (conflict exposure share)
+  secondary (mean [95 % interval]):
+    conflict exposure (s): trigger-periodic-30_silence-none 76.9 [68.5, 86.4]; trigger-periodic-30_silence-3-13 176.6 [155.0, 205.0]; trigger-mixzone-min2_silence-3-13 168.6 [149.3, 191.0]; trigger-mixzone-min2_silence-6-12 174.2 [156.3, 192.9]; trigger-dynamic_silence-6-12 205.8 [182.8, 229.8]; baseline 76.3 [68.1, 84.7]
+    conflicts missed: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 3.1 [1.8, 4.4]; trigger-mixzone-min2_silence-3-13 4.1 [2.8, 5.5]; trigger-mixzone-min2_silence-6-12 5.2 [4.0, 6.2]; trigger-dynamic_silence-6-12 4.2 [3.1, 5.5]; baseline 0.0 [0.0, 0.0]
+    encounters: trigger-periodic-30_silence-none 29.3 [26.9, 32.2]; trigger-periodic-30_silence-3-13 29.2 [26.8, 32.2]; trigger-mixzone-min2_silence-3-13 29.8 [26.8, 33.2]; trigger-mixzone-min2_silence-6-12 29.2 [26.7, 31.9]; trigger-dynamic_silence-6-12 29.6 [27.1, 32.2]; baseline 29.2 [26.8, 32.0]
+    warnings lost: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 264.3 [237.0, 291.1]; trigger-mixzone-min2_silence-3-13 101.0 [84.0, 119.0]; trigger-mixzone-min2_silence-6-12 95.0 [83.0, 107.0]; trigger-dynamic_silence-6-12 193.0 [164.0, 220.0]; baseline 0.0 [0.0, 0.0]
+    warnings delayed: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 1990.3 [1932.7, 2047.0]; trigger-mixzone-min2_silence-3-13 906.8 [862.0, 968.2]; trigger-mixzone-min2_silence-6-12 1068.8 [1022.8, 1123.7]; trigger-dynamic_silence-6-12 2059.0 [1981.0, 2136.0]; baseline 1.0 [0.0, 3.0]
+    delivery ratio: trigger-periodic-30_silence-none 1.0 [1.0, 1.0]; trigger-periodic-30_silence-3-13 0.8 [0.8, 0.8]; trigger-mixzone-min2_silence-3-13 0.9 [0.9, 0.9]; trigger-mixzone-min2_silence-6-12 0.9 [0.9, 0.9]; trigger-dynamic_silence-6-12 0.8 [0.8, 0.8]; baseline 1.0 [1.0, 1.0]
+    reception gap (ms): trigger-periodic-30_silence-none 501.2 [496.8, 505.9]; trigger-periodic-30_silence-3-13 8388.9 [8281.2, 8493.3]; trigger-mixzone-min2_silence-3-13 8380.7 [8228.5, 8547.2]; trigger-mixzone-min2_silence-6-12 9554.3 [9480.0, 9625.3]; trigger-dynamic_silence-6-12 9460.0 [9386.8, 9532.4]
+    position error p95, extended (m): trigger-periodic-30_silence-none 1.3 [1.2, 1.3]; trigger-periodic-30_silence-3-13 68.1 [66.1, 69.8]; trigger-mixzone-min2_silence-3-13 77.9 [76.5, 79.2]; trigger-mixzone-min2_silence-6-12 74.7 [72.3, 77.0]; trigger-dynamic_silence-6-12 67.2 [65.1, 69.4]
+    longest time followed (s): trigger-periodic-30_silence-none 412.9 [367.3, 462.7]; trigger-periodic-30_silence-3-13 143.4 [119.3, 173.8]; trigger-mixzone-min2_silence-3-13 272.8 [236.2, 313.0]; trigger-mixzone-min2_silence-6-12 202.7 [188.4, 215.4]; trigger-dynamic_silence-6-12 144.8 [130.8, 160.5]; baseline 615.0 [607.5, 626.0]
+    synchronized changes: trigger-periodic-30_silence-none 1.0 [1.0, 1.0]; trigger-periodic-30_silence-3-13 1.0 [1.0, 1.0]; trigger-mixzone-min2_silence-3-13 0.7 [0.7, 0.7]; trigger-mixzone-min2_silence-6-12 0.7 [0.7, 0.7]; trigger-dynamic_silence-6-12 0.8 [0.8, 0.8]
+  seeds per policy for 95 % intervals within +/- 0.1 (tracking success), +/- 0.02 (stale share), +/- 0.05 (conflict exposure share) (tracking: the strongest attacker and each alone): trigger-periodic-30_silence-none 2 (conflict exposure share, sd 0.021), trigger-periodic-30_silence-3-13 2 (conflict exposure share, sd 0.031), trigger-mixzone-min2_silence-3-13 9 (conflict exposure share, sd 0.076), trigger-mixzone-min2_silence-6-12 9 (conflict exposure share, sd 0.075), trigger-dynamic_silence-6-12 2 (conflict exposure share, sd 0.032); settled: 9
+
+condition v4-equal: baseline 12 run(s), stale share 0.0 [0.0, 0.0] %, conflict exposure share 24.4 [18.3, 29.7] %
+  frontier on tracking success and stale share: the conflict exposure share is reported but not used (fewest encounters in a cell: 22, below 200)
+  policy                         runs attacker       tracking success         chance (guess)          stale share %    conflict exposure % encounters  warnings
+  trigger-periodic-30_silence-none *   12       A0      0.75 [0.72, 0.77]      0.26 [0.25, 0.27]         0.0 [0.0, 0.0]      24.0 [17.7, 29.3]         22  ok
+  trigger-periodic-30_silence-3-13   12       A0      0.55 [0.50, 0.59]      0.25 [0.24, 0.25]      24.5 [23.8, 25.2]      41.6 [33.0, 52.0]         22  ok
+  trigger-mixzone-min2_silence-3-13 *   12    guess      0.46 [0.41, 0.49]      0.46 [0.41, 0.49]         7.8 [6.7, 8.9]      51.9 [34.6, 71.0]         22  ok
+  trigger-mixzone-min2_silence-6-12   12    guess      0.44 [0.40, 0.47]      0.44 [0.39, 0.47]        8.8 [7.6, 10.1]      52.9 [36.6, 71.0]         23  ok
+  trigger-dynamic_silence-6-12     12    guess      0.46 [0.45, 0.47]      0.46 [0.45, 0.47]      16.0 [14.8, 17.2]      57.3 [42.3, 71.8]         22  ok
+  * on the frontier (no other policy better on one primary measure and worse on none, beyond chance)
+  frontier, primary: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13
+  frontier, tracking and stale share: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13
+  frontier, tracking and conflict exposure share: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12, trigger-dynamic_silence-6-12
+  frontier, attacker A0: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13
+  frontier, attacker guess: trigger-periodic-30_silence-none
+  precision: every frontier policy within +/- 0.1 (tracking success), +/- 0.02 (stale share)
+  secondary (mean [95 % interval]):
+    conflict exposure (s): trigger-periodic-30_silence-none 9.0 [2.3, 20.4]; trigger-periodic-30_silence-3-13 17.1 [4.9, 35.0]; trigger-mixzone-min2_silence-3-13 17.2 [4.9, 34.8]; trigger-mixzone-min2_silence-6-12 18.2 [4.8, 36.6]; trigger-dynamic_silence-6-12 23.1 [6.0, 43.8]; baseline 9.2 [2.3, 19.4]
+    conflicts missed: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 0.2 [0.0, 0.4]; trigger-mixzone-min2_silence-3-13 0.2 [0.0, 0.5]; trigger-mixzone-min2_silence-6-12 0.3 [0.0, 0.8]; trigger-dynamic_silence-6-12 0.2 [0.0, 0.8]; baseline 0.0 [0.0, 0.0]
+    encounters: trigger-periodic-30_silence-none 1.8 [0.8, 3.1]; trigger-periodic-30_silence-3-13 1.8 [0.8, 3.1]; trigger-mixzone-min2_silence-3-13 1.8 [0.8, 3.1]; trigger-mixzone-min2_silence-6-12 1.9 [0.8, 3.2]; trigger-dynamic_silence-6-12 1.8 [0.8, 3.0]; baseline 1.8 [0.8, 3.1]
+    warnings lost: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 23.0 [19.7, 26.3]; trigger-mixzone-min2_silence-3-13 8.7 [6.0, 12.0]; trigger-mixzone-min2_silence-6-12 7.3 [4.0, 10.7]; trigger-dynamic_silence-6-12 15.0 [11.3, 19.0]; baseline 0.0 [0.0, 0.0]
+    warnings delayed: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 224.3 [213.3, 237.0]; trigger-mixzone-min2_silence-3-13 71.7 [61.0, 82.0]; trigger-mixzone-min2_silence-6-12 81.7 [70.0, 96.0]; trigger-dynamic_silence-6-12 145.0 [133.7, 158.3]; baseline 0.0 [0.0, 0.0]
+    delivery ratio: trigger-periodic-30_silence-none 1.0 [1.0, 1.0]; trigger-periodic-30_silence-3-13 0.8 [0.8, 0.8]; trigger-mixzone-min2_silence-3-13 0.9 [0.9, 0.9]; trigger-mixzone-min2_silence-6-12 0.9 [0.9, 0.9]; trigger-dynamic_silence-6-12 0.8 [0.8, 0.9]; baseline 1.0 [1.0, 1.0]
+    reception gap (ms): trigger-periodic-30_silence-none 473.2 [463.4, 483.4]; trigger-periodic-30_silence-3-13 8391.5 [8194.8, 8586.3]; trigger-mixzone-min2_silence-3-13 8329.6 [8144.6, 8500.7]; trigger-mixzone-min2_silence-6-12 9385.3 [9180.1, 9599.1]; trigger-dynamic_silence-6-12 9506.8 [9359.7, 9651.2]
+    position error p95, extended (m): trigger-periodic-30_silence-none 1.7 [1.6, 1.8]; trigger-periodic-30_silence-3-13 63.4 [59.2, 67.2]; trigger-mixzone-min2_silence-3-13 59.8 [51.1, 67.2]; trigger-mixzone-min2_silence-6-12 58.2 [52.6, 63.2]; trigger-dynamic_silence-6-12 59.8 [53.9, 65.0]
+    longest time followed (s): trigger-periodic-30_silence-none 351.9 [303.4, 409.7]; trigger-periodic-30_silence-3-13 220.1 [184.3, 253.3]; trigger-mixzone-min2_silence-3-13 455.6 [351.2, 552.9]; trigger-mixzone-min2_silence-6-12 399.9 [289.6, 508.3]; trigger-dynamic_silence-6-12 207.9 [167.9, 247.8]; baseline 607.7 [601.3, 618.9]
+    synchronized changes: trigger-periodic-30_silence-none 1.0 [1.0, 1.0]; trigger-periodic-30_silence-3-13 1.0 [1.0, 1.0]; trigger-mixzone-min2_silence-3-13 0.9 [0.8, 1.0]; trigger-mixzone-min2_silence-6-12 0.9 [0.8, 1.0]; trigger-dynamic_silence-6-12 0.6 [0.6, 0.7]
+  seeds per policy for 95 % intervals within +/- 0.1 (tracking success), +/- 0.02 (stale share), +/- 0.05 (conflict exposure share) (tracking: the strongest attacker and each alone): trigger-periodic-30_silence-none 11 (conflict exposure share, sd 0.081), trigger-periodic-30_silence-3-13 32 (conflict exposure share, sd 0.142), trigger-mixzone-min2_silence-3-13 107 (conflict exposure share, sd 0.263), trigger-mixzone-min2_silence-6-12 105 (conflict exposure share, sd 0.261), trigger-dynamic_silence-6-12 72 (conflict exposure share, sd 0.215); settled: 107
+
+condition v4-spread: baseline 12 run(s), stale share 0.0 [0.0, 0.0] %, conflict exposure share 17.7 [14.0, 21.8] %
+  frontier on tracking success and stale share: the conflict exposure share is reported but not used (fewest encounters in a cell: 26, below 200)
+  policy                         runs attacker       tracking success         chance (guess)          stale share %    conflict exposure % encounters  warnings
+  trigger-periodic-30_silence-none *   12       A0      0.75 [0.71, 0.78]      0.28 [0.26, 0.30]         0.0 [0.0, 0.0]      17.1 [13.2, 21.0]         26  ok
+  trigger-periodic-30_silence-3-13   12       A0      0.60 [0.56, 0.63]      0.25 [0.24, 0.25]      24.3 [23.7, 24.9]      34.5 [27.3, 41.6]         27  ok
+  trigger-mixzone-min2_silence-3-13 *   12    guess      0.45 [0.43, 0.47]      0.45 [0.43, 0.47]         7.5 [6.5, 8.4]      40.5 [27.6, 52.7]         26  ok
+  trigger-mixzone-min2_silence-6-12   12    guess      0.44 [0.42, 0.46]      0.44 [0.42, 0.46]         8.3 [7.3, 9.2]      40.0 [27.0, 53.0]         26  ok
+  trigger-dynamic_silence-6-12     12    guess      0.47 [0.44, 0.51]      0.47 [0.44, 0.51]      15.8 [14.9, 16.8]      51.8 [37.4, 67.0]         26  ok
+  * on the frontier (no other policy better on one primary measure and worse on none, beyond chance)
+  frontier, primary: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13
+  frontier, tracking and stale share: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13
+  frontier, tracking and conflict exposure share: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, attacker A0: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, attacker guess: trigger-periodic-30_silence-none, trigger-periodic-30_silence-3-13
+  precision: every frontier policy within +/- 0.1 (tracking success), +/- 0.02 (stale share)
+  secondary (mean [95 % interval]):
+    conflict exposure (s): trigger-periodic-30_silence-none 5.3 [2.8, 8.3]; trigger-periodic-30_silence-3-13 10.9 [6.1, 16.4]; trigger-mixzone-min2_silence-3-13 14.1 [6.6, 22.6]; trigger-mixzone-min2_silence-6-12 13.9 [6.4, 22.7]; trigger-dynamic_silence-6-12 16.1 [9.0, 23.9]; baseline 5.5 [3.0, 8.3]
+    conflicts missed: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 0.2 [0.0, 0.5]; trigger-mixzone-min2_silence-3-13 0.1 [0.0, 0.2]; trigger-mixzone-min2_silence-6-12 0.1 [0.0, 0.2]; trigger-dynamic_silence-6-12 0.4 [0.0, 1.0]; baseline 0.0 [0.0, 0.0]
+    encounters: trigger-periodic-30_silence-none 2.2 [1.3, 3.1]; trigger-periodic-30_silence-3-13 2.2 [1.3, 3.2]; trigger-mixzone-min2_silence-3-13 2.2 [1.2, 3.2]; trigger-mixzone-min2_silence-6-12 2.2 [1.2, 3.2]; trigger-dynamic_silence-6-12 2.2 [1.2, 3.1]; baseline 2.2 [1.4, 3.2]
+    warnings lost: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 23.3 [17.7, 28.0]; trigger-mixzone-min2_silence-3-13 5.7 [3.0, 9.0]; trigger-mixzone-min2_silence-6-12 7.3 [5.3, 9.3]; trigger-dynamic_silence-6-12 10.7 [6.7, 15.3]; baseline 0.0 [0.0, 0.0]
+    warnings delayed: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 233.0 [223.7, 243.0]; trigger-mixzone-min2_silence-3-13 70.0 [60.3, 79.0]; trigger-mixzone-min2_silence-6-12 76.3 [66.3, 86.0]; trigger-dynamic_silence-6-12 156.7 [145.0, 169.3]; baseline 0.0 [0.0, 0.0]
+    delivery ratio: trigger-periodic-30_silence-none 1.0 [1.0, 1.0]; trigger-periodic-30_silence-3-13 0.8 [0.8, 0.8]; trigger-mixzone-min2_silence-3-13 0.9 [0.9, 0.9]; trigger-mixzone-min2_silence-6-12 0.9 [0.9, 0.9]; trigger-dynamic_silence-6-12 0.9 [0.8, 0.9]; baseline 1.0 [1.0, 1.0]
+    reception gap (ms): trigger-periodic-30_silence-none 487.5 [480.0, 494.7]; trigger-periodic-30_silence-3-13 8348.7 [8202.8, 8497.1]; trigger-mixzone-min2_silence-3-13 8761.5 [8244.2, 9247.9]; trigger-mixzone-min2_silence-6-12 9522.8 [9339.6, 9691.0]; trigger-dynamic_silence-6-12 9475.6 [9368.3, 9594.3]
+    position error p95, extended (m): trigger-periodic-30_silence-none 1.2 [1.1, 1.3]; trigger-periodic-30_silence-3-13 66.7 [63.1, 70.5]; trigger-mixzone-min2_silence-3-13 72.4 [66.4, 79.7]; trigger-mixzone-min2_silence-6-12 67.9 [62.2, 73.4]; trigger-dynamic_silence-6-12 68.7 [63.3, 73.5]
+    longest time followed (s): trigger-periodic-30_silence-none 334.7 [285.4, 391.9]; trigger-periodic-30_silence-3-13 232.5 [202.4, 264.4]; trigger-mixzone-min2_silence-3-13 321.0 [274.1, 365.7]; trigger-mixzone-min2_silence-6-12 316.8 [279.8, 357.5]; trigger-dynamic_silence-6-12 227.2 [198.3, 257.9]; baseline 622.7 [611.3, 635.1]
+    synchronized changes: trigger-periodic-30_silence-none 1.0 [1.0, 1.0]; trigger-periodic-30_silence-3-13 1.0 [1.0, 1.0]; trigger-mixzone-min2_silence-3-13 0.9 [0.9, 0.9]; trigger-mixzone-min2_silence-6-12 0.9 [0.9, 0.9]; trigger-dynamic_silence-6-12 0.6 [0.6, 0.7]
+  seeds per policy for 95 % intervals within +/- 0.1 (tracking success), +/- 0.02 (stale share), +/- 0.05 (conflict exposure share) (tracking: the strongest attacker and each alone): trigger-periodic-30_silence-none 8 (conflict exposure share, sd 0.068), trigger-periodic-30_silence-3-13 25 (conflict exposure share, sd 0.126), trigger-mixzone-min2_silence-3-13 73 (conflict exposure share, sd 0.218), trigger-mixzone-min2_silence-6-12 74 (conflict exposure share, sd 0.218), trigger-dynamic_silence-6-12 106 (conflict exposure share, sd 0.262); settled: 106
+
+condition v8-equal: baseline 12 run(s), stale share 0.0 [0.0, 0.0] %, conflict exposure share 20.2 [15.8, 24.2] %
+  frontier on tracking success and stale share: the conflict exposure share is reported but not used (fewest encounters in a cell: 96, below 200)
+  policy                         runs attacker       tracking success         chance (guess)          stale share %    conflict exposure % encounters  warnings
+  trigger-periodic-30_silence-none *   12       A0      0.76 [0.73, 0.78]      0.13 [0.13, 0.14]         0.0 [0.0, 0.0]      20.0 [15.8, 23.9]        100  ok
+  trigger-periodic-30_silence-3-13   12       A0      0.43 [0.40, 0.46]      0.12 [0.12, 0.13]      24.6 [24.2, 25.0]      39.0 [32.5, 47.9]         96  ok
+  trigger-mixzone-min2_silence-3-13 *   12    guess      0.36 [0.33, 0.38]      0.36 [0.33, 0.38]         9.2 [8.8, 9.5]      50.1 [37.9, 62.9]         98  ok
+  trigger-mixzone-min2_silence-6-12 *   12    guess      0.32 [0.29, 0.34]      0.32 [0.29, 0.34]      10.7 [10.2, 11.2]      53.7 [41.7, 66.4]         98  ok
+  trigger-dynamic_silence-6-12 *   12       A0      0.25 [0.23, 0.27]      0.21 [0.20, 0.21]      21.2 [20.6, 21.7]      44.2 [40.4, 48.1]         98  ok
+  * on the frontier (no other policy better on one primary measure and worse on none, beyond chance)
+  frontier, primary: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12, trigger-dynamic_silence-6-12
+  frontier, tracking and stale share: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12, trigger-dynamic_silence-6-12
+  frontier, tracking and conflict exposure share: trigger-periodic-30_silence-none, trigger-dynamic_silence-6-12
+  frontier, attacker A0: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13
+  frontier, attacker guess: trigger-periodic-30_silence-none, trigger-periodic-30_silence-3-13
+  precision: every frontier policy within +/- 0.1 (tracking success), +/- 0.02 (stale share)
+  secondary (mean [95 % interval]):
+    conflict exposure (s): trigger-periodic-30_silence-none 28.8 [17.5, 41.2]; trigger-periodic-30_silence-3-13 63.7 [37.4, 91.5]; trigger-mixzone-min2_silence-3-13 64.8 [44.6, 86.7]; trigger-mixzone-min2_silence-6-12 70.8 [46.0, 95.5]; trigger-dynamic_silence-6-12 78.9 [43.5, 113.4]; baseline 28.0 [16.8, 39.9]
+    conflicts missed: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 1.4 [0.4, 2.6]; trigger-mixzone-min2_silence-3-13 0.8 [0.3, 1.2]; trigger-mixzone-min2_silence-6-12 1.5 [1.0, 2.0]; trigger-dynamic_silence-6-12 1.4 [0.8, 2.1]; baseline 0.0 [0.0, 0.0]
+    encounters: trigger-periodic-30_silence-none 8.3 [5.9, 10.8]; trigger-periodic-30_silence-3-13 8.0 [5.5, 10.3]; trigger-mixzone-min2_silence-3-13 8.2 [5.8, 10.7]; trigger-mixzone-min2_silence-6-12 8.2 [5.7, 10.8]; trigger-dynamic_silence-6-12 8.2 [5.8, 10.5]; baseline 8.2 [5.6, 10.8]
+    warnings lost: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 94.0 [76.0, 113.3]; trigger-mixzone-min2_silence-3-13 32.7 [28.0, 37.3]; trigger-mixzone-min2_silence-6-12 32.0 [24.0, 40.0]; trigger-dynamic_silence-6-12 71.3 [60.7, 82.7]; baseline 0.0 [0.0, 0.0]
+    warnings delayed: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 928.0 [891.3, 966.0]; trigger-mixzone-min2_silence-3-13 355.0 [343.3, 366.0]; trigger-mixzone-min2_silence-6-12 416.0 [384.0, 443.3]; trigger-dynamic_silence-6-12 799.2 [770.7, 829.2]; baseline 0.0 [0.0, 0.0]
+    delivery ratio: trigger-periodic-30_silence-none 1.0 [1.0, 1.0]; trigger-periodic-30_silence-3-13 0.8 [0.8, 0.8]; trigger-mixzone-min2_silence-3-13 0.9 [0.9, 0.9]; trigger-mixzone-min2_silence-6-12 0.9 [0.9, 0.9]; trigger-dynamic_silence-6-12 0.8 [0.8, 0.8]; baseline 1.0 [1.0, 1.0]
+    reception gap (ms): trigger-periodic-30_silence-none 488.0 [481.8, 495.7]; trigger-periodic-30_silence-3-13 8440.5 [8339.2, 8555.7]; trigger-mixzone-min2_silence-3-13 8191.3 [7983.9, 8385.6]; trigger-mixzone-min2_silence-6-12 9412.4 [9324.2, 9497.0]; trigger-dynamic_silence-6-12 9465.3 [9397.9, 9532.2]
+    position error p95, extended (m): trigger-periodic-30_silence-none 1.7 [1.6, 1.7]; trigger-periodic-30_silence-3-13 61.0 [58.1, 63.5]; trigger-mixzone-min2_silence-3-13 63.4 [58.1, 68.9]; trigger-mixzone-min2_silence-6-12 64.6 [62.3, 66.9]; trigger-dynamic_silence-6-12 61.6 [60.2, 63.1]
+    longest time followed (s): trigger-periodic-30_silence-none 395.6 [344.6, 451.2]; trigger-periodic-30_silence-3-13 181.5 [161.5, 206.5]; trigger-mixzone-min2_silence-3-13 436.2 [333.9, 527.6]; trigger-mixzone-min2_silence-6-12 414.1 [316.5, 504.8]; trigger-dynamic_silence-6-12 186.2 [165.4, 207.4]; baseline 614.7 [603.9, 627.8]
+    synchronized changes: trigger-periodic-30_silence-none 1.0 [1.0, 1.0]; trigger-periodic-30_silence-3-13 1.0 [1.0, 1.0]; trigger-mixzone-min2_silence-3-13 0.8 [0.7, 0.8]; trigger-mixzone-min2_silence-6-12 0.8 [0.7, 0.8]; trigger-dynamic_silence-6-12 0.6 [0.6, 0.7]
+  seeds per policy for 95 % intervals within +/- 0.1 (tracking success), +/- 0.02 (stale share), +/- 0.05 (conflict exposure share) (tracking: the strongest attacker and each alone): trigger-periodic-30_silence-none 9 (conflict exposure share, sd 0.073), trigger-periodic-30_silence-3-13 33 (conflict exposure share, sd 0.146), trigger-mixzone-min2_silence-3-13 83 (conflict exposure share, sd 0.232), trigger-mixzone-min2_silence-6-12 84 (conflict exposure share, sd 0.232), trigger-dynamic_silence-6-12 9 (conflict exposure share, sd 0.074); settled: 84
+
+condition v8-spread: baseline 12 run(s), stale share 0.0 [0.0, 0.0] %, conflict exposure share 15.9 [14.1, 17.9] %
+  frontier on tracking success and stale share: the conflict exposure share is reported but not used (fewest encounters in a cell: 146, below 200)
+  policy                         runs attacker       tracking success         chance (guess)          stale share %    conflict exposure % encounters  warnings
+  trigger-periodic-30_silence-none *   12       A0      0.74 [0.71, 0.76]      0.14 [0.13, 0.14]         0.0 [0.0, 0.0]      15.7 [14.3, 17.4]        146  ok
+  trigger-periodic-30_silence-3-13   12       A0      0.41 [0.39, 0.43]      0.12 [0.12, 0.12]      24.2 [23.7, 24.6]      36.9 [31.9, 42.1]        148  ok
+  trigger-mixzone-min2_silence-3-13 *   12    guess      0.32 [0.30, 0.33]      0.32 [0.30, 0.33]       10.0 [9.7, 10.3]      35.9 [30.8, 42.2]        150  ok
+  trigger-mixzone-min2_silence-6-12 *   12    guess      0.29 [0.27, 0.31]      0.29 [0.27, 0.31]      11.4 [11.0, 11.9]      39.2 [33.9, 45.4]        146  ok
+  trigger-dynamic_silence-6-12     12       A0      0.26 [0.24, 0.28]      0.20 [0.20, 0.21]      21.9 [21.6, 22.2]      42.0 [38.9, 45.1]        147  ok
+  * on the frontier (no other policy better on one primary measure and worse on none, beyond chance)
+  frontier, primary: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, tracking and stale share: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13, trigger-mixzone-min2_silence-6-12
+  frontier, tracking and conflict exposure share: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-6-12, trigger-dynamic_silence-6-12
+  frontier, attacker A0: trigger-periodic-30_silence-none, trigger-mixzone-min2_silence-3-13
+  frontier, attacker guess: trigger-periodic-30_silence-none, trigger-periodic-30_silence-3-13
+  precision: every frontier policy within +/- 0.1 (tracking success), +/- 0.02 (stale share)
+  secondary (mean [95 % interval]):
+    conflict exposure (s): trigger-periodic-30_silence-none 32.4 [27.2, 38.4]; trigger-periodic-30_silence-3-13 78.7 [61.1, 96.5]; trigger-mixzone-min2_silence-3-13 76.1 [65.3, 86.3]; trigger-mixzone-min2_silence-6-12 79.2 [67.2, 89.8]; trigger-dynamic_silence-6-12 91.3 [71.6, 115.1]; baseline 32.4 [27.4, 38.2]
+    conflicts missed: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 1.1 [0.4, 1.8]; trigger-mixzone-min2_silence-3-13 1.0 [0.2, 1.9]; trigger-mixzone-min2_silence-6-12 1.4 [0.6, 2.4]; trigger-dynamic_silence-6-12 2.5 [1.8, 3.2]; baseline 0.0 [0.0, 0.0]
+    encounters: trigger-periodic-30_silence-none 12.2 [10.5, 14.2]; trigger-periodic-30_silence-3-13 12.3 [10.5, 14.3]; trigger-mixzone-min2_silence-3-13 12.5 [10.9, 14.4]; trigger-mixzone-min2_silence-6-12 12.2 [10.4, 14.2]; trigger-dynamic_silence-6-12 12.2 [10.6, 14.3]; baseline 12.2 [10.4, 14.2]
+    warnings lost: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 97.3 [84.7, 108.7]; trigger-mixzone-min2_silence-3-13 35.3 [29.3, 41.3]; trigger-mixzone-min2_silence-6-12 30.6 [24.0, 37.1]; trigger-dynamic_silence-6-12 70.7 [55.3, 86.0]; baseline 0.0 [0.0, 0.0]
+    warnings delayed: trigger-periodic-30_silence-none 0.0 [0.0, 0.0]; trigger-periodic-30_silence-3-13 934.7 [890.7, 979.3]; trigger-mixzone-min2_silence-3-13 388.0 [365.3, 413.3]; trigger-mixzone-min2_silence-6-12 432.3 [405.0, 456.0]; trigger-dynamic_silence-6-12 831.3 [796.0, 865.3]; baseline 0.0 [0.0, 0.0]
+    delivery ratio: trigger-periodic-30_silence-none 1.0 [1.0, 1.0]; trigger-periodic-30_silence-3-13 0.8 [0.8, 0.8]; trigger-mixzone-min2_silence-3-13 0.9 [0.9, 0.9]; trigger-mixzone-min2_silence-6-12 0.9 [0.9, 0.9]; trigger-dynamic_silence-6-12 0.8 [0.8, 0.8]; baseline 1.0 [1.0, 1.0]
+    reception gap (ms): trigger-periodic-30_silence-none 487.2 [479.4, 495.3]; trigger-periodic-30_silence-3-13 8330.5 [8189.8, 8456.6]; trigger-mixzone-min2_silence-3-13 8403.6 [8284.5, 8552.1]; trigger-mixzone-min2_silence-6-12 9429.5 [9322.2, 9538.2]; trigger-dynamic_silence-6-12 9505.3 [9414.2, 9593.9]
+    position error p95, extended (m): trigger-periodic-30_silence-none 1.2 [1.2, 1.3]; trigger-periodic-30_silence-3-13 68.8 [66.4, 71.1]; trigger-mixzone-min2_silence-3-13 74.1 [70.8, 77.5]; trigger-mixzone-min2_silence-6-12 72.3 [69.8, 74.5]; trigger-dynamic_silence-6-12 67.9 [65.2, 70.5]
+    longest time followed (s): trigger-periodic-30_silence-none 386.6 [352.3, 419.8]; trigger-periodic-30_silence-3-13 191.7 [163.6, 220.8]; trigger-mixzone-min2_silence-3-13 288.8 [251.3, 324.8]; trigger-mixzone-min2_silence-6-12 280.5 [245.6, 319.4]; trigger-dynamic_silence-6-12 183.3 [158.8, 211.0]; baseline 607.4 [602.2, 613.8]
+    synchronized changes: trigger-periodic-30_silence-none 1.0 [1.0, 1.0]; trigger-periodic-30_silence-3-13 1.0 [1.0, 1.0]; trigger-mixzone-min2_silence-3-13 0.7 [0.7, 0.8]; trigger-mixzone-min2_silence-6-12 0.7 [0.7, 0.8]; trigger-dynamic_silence-6-12 0.6 [0.6, 0.7]
+  seeds per policy for 95 % intervals within +/- 0.1 (tracking success), +/- 0.02 (stale share), +/- 0.05 (conflict exposure share) (tracking: the strongest attacker and each alone): trigger-periodic-30_silence-none 2 (conflict exposure share, sd 0.029), trigger-periodic-30_silence-3-13 15 (conflict exposure share, sd 0.096), trigger-mixzone-min2_silence-3-13 17 (conflict exposure share, sd 0.105), trigger-mixzone-min2_silence-6-12 18 (conflict exposure share, sd 0.107), trigger-dynamic_silence-6-12 6 (conflict exposure share, sd 0.060); settled: 18

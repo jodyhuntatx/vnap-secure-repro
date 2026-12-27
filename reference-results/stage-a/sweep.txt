@@ -1,0 +1,36 @@
+192 run(s)
+
+group v12-spread
+  cell                         runs  ch/min   veh CPU   RSU CPU  PKI CPU  stale %  track %  gap ms outages
+  baseline                       12 0.00 ± 0.00 157.1 ± 1.1 163.4 ± 1.1 0.15 ± 0.02 0.0 ± 0.0        -       -       0
+  trigger-periodic-30_silence-none   12 1.98 ± 0.02 158.2 ± 0.6 164.4 ± 0.4 11.17 ± 1.46 0.0 ± 0.0   73 ± 4 500 ± 16       0
+  trigger-periodic-30_silence-3-13   12 1.99 ± 0.03 125.9 ± 1.3 127.5 ± 1.5 11.12 ± 1.22 24.3 ± 0.9   28 ± 4 8478 ± 213       0
+  trigger-periodic-30_silence-6-12   12 1.99 ± 0.03 121.7 ± 0.7 122.1 ± 0.8 11.27 ± 1.35 27.5 ± 0.5   23 ± 2 9410 ± 93       0
+  trigger-periodic-10_silence-none   12 5.95 ± 0.07 161.4 ± 1.3 167.4 ± 1.3 36.59 ± 1.11 0.0 ± 0.0   77 ± 2 502 ± 3       0
+  trigger-periodic-10_silence-3-13   12 5.87 ± 0.20 68.7 ± 3.5 61.0 ± 4.1 35.63 ± 0.87 69.5 ± 2.3   18 ± 2 6758 ± 99       1
+  trigger-periodic-10_silence-6-12   12 5.92 ± 0.13 53.7 ± 3.3 42.5 ± 3.1 37.14 ± 1.82 80.8 ± 1.8   13 ± 1 8309 ± 87       0
+  trigger-mixzone-min1_silence-none   12 0.92 ± 0.01 159.1 ± 1.4 165.6 ± 1.4 5.48 ± 0.11 0.0 ± 0.1   71 ± 4 586 ± 13       0
+  trigger-mixzone-min1_silence-3-13   12 0.92 ± 0.01 141.4 ± 0.7 146.3 ± 0.7 5.44 ± 0.19 11.3 ± 0.3   20 ± 4 8483 ± 150       2
+  trigger-mixzone-min1_silence-6-12   12 0.92 ± 0.01 138.8 ± 0.5 143.4 ± 0.5 5.44 ± 0.23 12.9 ± 0.3   16 ± 3 9442 ± 133       1
+  trigger-mixzone-min2_silence-none   12 0.88 ± 0.02 158.8 ± 0.9 165.2 ± 1.0 5.46 ± 0.18 0.0 ± 0.0   75 ± 5 581 ± 17       0
+  trigger-mixzone-min2_silence-3-13   12 0.88 ± 0.02 141.9 ± 0.9 146.8 ± 0.9 5.52 ± 0.11 10.9 ± 0.5   15 ± 2 8435 ± 280       0
+  trigger-mixzone-min2_silence-6-12   12 0.88 ± 0.02 138.9 ± 0.4 143.5 ± 0.4 5.44 ± 0.18 12.4 ± 0.5   13 ± 3 9514 ± 131       1
+  trigger-dynamic_silence-none   12 1.71 ± 0.03 159.5 ± 1.6 166.3 ± 1.0 10.47 ± 0.33 0.0 ± 0.0   79 ± 2 535 ± 9       0
+  trigger-dynamic_silence-3-13   12 1.72 ± 0.02 128.2 ± 0.9 131.7 ± 0.9 10.45 ± 0.22 20.9 ± 0.4   28 ± 3 8374 ± 165       1
+  trigger-dynamic_silence-6-12   12 1.72 ± 0.03 124.7 ± 1.1 127.7 ± 1.1 10.38 ± 0.53 23.8 ± 0.5   21 ± 1 9400 ± 131       2
+  cost per change (slope against the change rate, mean ± sd over seeds):
+    cell trigger-dynamic_silence-3-13: vehicle CPU -1009.7 ± 42.6 ms per change; RSU CPU -92.2 ± 3.8 ms per change; PKI CPU 29.9 ± 0.6 ms per change; RSU verifications -30.04 ± 1.26 per change; stale share 7.30 ± 0.19 s per change
+    cell trigger-dynamic_silence-6-12: vehicle CPU -1133.4 ± 53.2 ms per change; RSU CPU -104.1 ± 4.2 ms per change; PKI CPU 29.8 ± 1.3 ms per change; RSU verifications -34.25 ± 1.09 per change; stale share 8.32 ± 0.17 s per change
+    cell trigger-dynamic_silence-none: vehicle CPU 81.7 ± 47.0 ms per change; RSU CPU 8.5 ± 2.7 ms per change; PKI CPU 30.2 ± 0.8 ms per change; RSU verifications 0.64 ± 1.61 per change; stale share 0.00 ± 0.00 s per change
+    cell trigger-mixzone-min1_silence-3-13: vehicle CPU -1029.5 ± 112.1 ms per change; RSU CPU -93.6 ± 9.3 ms per change; PKI CPU 28.8 ± 1.0 ms per change; RSU verifications -30.22 ± 1.66 per change; stale share 7.43 ± 0.19 s per change
+    cell trigger-mixzone-min1_silence-6-12: vehicle CPU -1200.3 ± 85.9 ms per change; RSU CPU -108.9 ± 6.6 ms per change; PKI CPU 28.8 ± 1.2 ms per change; RSU verifications -34.63 ± 0.88 per change; stale share 8.41 ± 0.15 s per change
+    cell trigger-mixzone-min1_silence-none: vehicle CPU 127.4 ± 115.2 ms per change; RSU CPU 11.9 ± 9.6 ms per change; PKI CPU 29.1 ± 0.8 ms per change; RSU verifications 0.55 ± 3.73 per change; stale share 0.02 ± 0.04 s per change
+    cell trigger-mixzone-min2_silence-3-13: vehicle CPU -1035.6 ± 84.5 ms per change; RSU CPU -94.4 ± 7.3 ms per change; PKI CPU 30.4 ± 0.6 ms per change; RSU verifications -31.06 ± 3.14 per change; stale share 7.42 ± 0.27 s per change
+    cell trigger-mixzone-min2_silence-6-12: vehicle CPU -1245.0 ± 67.7 ms per change; RSU CPU -112.9 ± 6.3 ms per change; PKI CPU 30.0 ± 1.0 ms per change; RSU verifications -37.18 ± 3.97 per change; stale share 8.46 ± 0.23 s per change
+    cell trigger-mixzone-min2_silence-none: vehicle CPU 112.6 ± 86.2 ms per change; RSU CPU 10.4 ± 8.0 ms per change; PKI CPU 30.1 ± 1.2 ms per change; RSU verifications 0.91 ± 4.07 per change; stale share 0.00 ± 0.00 s per change
+    cell trigger-periodic-10_silence-3-13: vehicle CPU -903.7 ± 12.5 ms per change; RSU CPU -87.2 ± 1.1 ms per change; PKI CPU 30.2 ± 0.8 ms per change; RSU verifications -28.74 ± 0.30 per change; stale share 7.10 ± 0.11 s per change
+    cell trigger-periodic-10_silence-6-12: vehicle CPU -1047.2 ± 28.5 ms per change; RSU CPU -102.0 ± 1.5 ms per change; PKI CPU 31.2 ± 1.6 ms per change; RSU verifications -32.81 ± 0.17 per change; stale share 8.18 ± 0.07 s per change
+    cell trigger-periodic-10_silence-none: vehicle CPU 42.6 ± 15.9 ms per change; RSU CPU 3.3 ± 1.4 ms per change; PKI CPU 30.6 ± 0.8 ms per change; RSU verifications -0.10 ± 0.21 per change; stale share 0.00 ± 0.00 s per change
+    cell trigger-periodic-30_silence-3-13: vehicle CPU -942.0 ± 39.0 ms per change; RSU CPU -90.2 ± 3.7 ms per change; PKI CPU 27.5 ± 3.0 ms per change; RSU verifications -30.64 ± 1.78 per change; stale share 7.32 ± 0.30 s per change
+    cell trigger-periodic-30_silence-6-12: vehicle CPU -1068.2 ± 23.2 ms per change; RSU CPU -103.6 ± 2.0 ms per change; PKI CPU 27.9 ± 3.5 ms per change; RSU verifications -34.26 ± 1.27 per change; stale share 8.28 ± 0.22 s per change
+    cell trigger-periodic-30_silence-none: vehicle CPU 31.0 ± 20.2 ms per change; RSU CPU 2.5 ± 2.2 ms per change; PKI CPU 27.8 ± 3.6 ms per change; RSU verifications -1.01 ± 1.90 per change; stale share 0.00 ± 0.00 s per change
