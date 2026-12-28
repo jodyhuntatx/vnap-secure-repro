@@ -193,8 +193,14 @@ class MobilityStartTest(unittest.TestCase):
                            sets=['control.start_phase="random"', 'control.client.phase="random"'])
         self.assertEqual((sc["control"]["mobility"]["road"], sc["control"]["mobility"]["start_phase"]), ("lanes", "random"))
         self.assertEqual(sc["control"]["client"]["phase"], "random")
+        self.assertIsNone(sc["control"]["client"]["image"])   # default: built from the sources
         with self.assertRaises(ScenarioError):
             load_scenario(scenario_file(self.TEXT % '{ crossing = [40.2, -8.4] }'), sets=['control.road="dirt"'])
+
+    def test_client_image(self):
+        sc = load_scenario(scenario_file(self.TEXT % '{ crossing = [40.2, -8.4] }'),
+                           sets=['control.client.image="vnap-pseudo-ctl:5f0b323ea71cce33"'])
+        self.assertEqual(sc["control"]["client"]["image"], "vnap-pseudo-ctl:5f0b323ea71cce33")
 
     def test_a_route_vehicle_cannot_start_early(self):
         with self.assertRaises(ScenarioError) as ctx:
@@ -256,10 +262,11 @@ class PolicyTest(unittest.TestCase):
         data = {"image": "busybox", "certs_dir": "/etc",
                 "stations": [{"name": "a", "ip": "1.2.3.4", "env": {"LD_PRELOAD": "x"}, "at_cert": "/x"},
                              {"name": "b", "env": {"VANETZA_LATITUDE": "40"}, "pseudonyms": {"cert": "c{i}"}}],
-                "control": {"auth": {"username_env": "A"}, "broker_ip": "1.2.3.4", "client": {"mode": "manual"}}}
+                "control": {"auth": {"username_env": "A"}, "broker_ip": "1.2.3.4",
+                            "client": {"mode": "manual", "image": "vnap:latest"}}}
         found = {m.split(": ")[0] for m in policy_violations(data, POLICY)}
         self.assertEqual(found, {"image", "certs_dir", "stations[a].ip", "stations[a].env", "stations[a].at_cert",
-                                 "stations[b].pseudonyms.cert", "control.auth", "control.broker_ip"})
+                                 "stations[b].pseudonyms.cert", "control.auth", "control.broker_ip", "control.client.image"})
 
     def test_approved_image_and_allowed_env_pass(self):
         data = {"image": "vnap:latest", "stations": [{"name": "a", "env": {"VANETZA_LATITUDE": "40"}}]}

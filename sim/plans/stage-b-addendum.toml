@@ -1,0 +1,55 @@
+# Stage B addendum (after review): stage B's 12-vehicle condition at spread speeds (v12-spread) with
+# the 3-vehicle mix zone added, with the 2-vehicle mix zone's silent periods 3-13 and 6-12 s:
+# 2 new cells x 12 seeds = 24 runs, about 4.5 hours. Only v12-spread is kept: it is the condition
+# stages A and C ran, so every addendum reports tracking success against the conflict exposure share
+# under the same traffic. Left out: the 4- and 8-vehicle conditions, where the conflict exposure
+# share falls below the encounter minimum, and the equal-speed conditions, which are not realistic
+# traffic (every vehicle at 36 km/h) and at 12 vehicles also fell short (168 encounters in the
+# smallest cell, of the 200 needed; v12-spread had 350).
+# Everything else is stage-b.toml as published; its 72 runs of v12-spread are not run again when
+# they are in the directory:
+#   scripts/reference/fetch-raw.sh stage-b
+#   mkdir -p runs/stage-b-addendum && cp -al runs/raw/stage-b/v12-spread runs/stage-b-addendum/
+#   sim/vnapctl sweep runs/stage-b-addendum --plan sim/plans/stage-b-addendum.toml   (resumes where it stopped)
+#   sim/vnapctl frontier runs/stage-b-addendum
+# The published stage B (reference-results/stage-b/) is unchanged; this plan's frontier is reported
+# beside it as a post-review addition.
+description = "stage B addendum: stage B's 5 policies, the 3-vehicle mix zone (2 more) and the baseline at 12 vehicles, spread speeds, 10 min"
+duration_s = 600
+seeds = [701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712]
+# held fixed (as in stage A): vnap:r2-p22, random turns, refill from the run's PKI, the
+# warning probe; random start phases and a random phase for periodic changes, both from the seed
+set = ["image=vnap:r2-p22",
+       "probe.interval_s=10.0",
+       'control.start_phase="random"',
+       'control.client.phase="random"',
+       'check.expect=["eavesdropper.decode_errors==0"]']
+
+[[group]]
+# 12 vehicles, spread speeds, 30 to 50 km/h
+name = "v12-spread"
+scenario = "crossing-12"
+baseline = ["control.mix_zones=[]"]
+set = ["stations.obu1.mobility.speed_kmh=30", "stations.obu2.mobility.speed_kmh=32",
+       "stations.obu3.mobility.speed_kmh=34", "stations.obu4.mobility.speed_kmh=35",
+       "stations.obu5.mobility.speed_kmh=37", "stations.obu6.mobility.speed_kmh=39",
+       "stations.obu7.mobility.speed_kmh=41", "stations.obu8.mobility.speed_kmh=43",
+       "stations.obu9.mobility.speed_kmh=45", "stations.obu10.mobility.speed_kmh=46",
+       "stations.obu11.mobility.speed_kmh=48", "stations.obu12.mobility.speed_kmh=50"]
+cells = ["trigger-periodic-30_silence-none", "trigger-periodic-30_silence-3-13",
+         "trigger-mixzone-min2_silence-3-13", "trigger-mixzone-min2_silence-6-12",
+         "trigger-dynamic_silence-6-12",
+         # new in the addendum
+         "trigger-mixzone-min3_silence-3-13", "trigger-mixzone-min3_silence-6-12"]
+
+[group.factors.trigger]
+"periodic-30" = ["control.mix_zones=[]", 'control.client.mode="periodic"', "control.client.interval=30"]
+"mixzone-min2" = ["control.mix_zones.crossing.min_vehicles=2"]
+"mixzone-min3" = ["control.mix_zones.crossing.min_vehicles=3"]
+"dynamic" = ["control.mix_zones=[]", "control.dynamic_mix_zone.min_vehicles=2",
+             "control.dynamic_mix_zone.radius_m=50", "control.dynamic_mix_zone.cooldown_s=30"]
+
+[group.factors.silence]
+none = ["defaults.pseudonyms.silent_min_ms=0", "defaults.pseudonyms.silent_max_ms=0"]
+"3-13" = ["defaults.pseudonyms.silent_min_ms=3000", "defaults.pseudonyms.silent_max_ms=13000"]
+"6-12" = ["defaults.pseudonyms.silent_min_ms=6000", "defaults.pseudonyms.silent_max_ms=12000"]

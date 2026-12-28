@@ -38,9 +38,14 @@ that is not yet done, so a stopped sweep resumes where it stopped.
 | `stage-a.toml` | A, policy screening | 12 vehicles, spread speeds | 15 + baseline | 501-512 | 192 | about 36 h |
 | `stage-b.toml` | B, across densities | 4, 8, 12 vehicles × equal, spread speeds | 5 + baseline | 701-712 | 432 | about 81 h |
 | `stage-c.toml` | C, short silences | 12 vehicles, spread speeds | 11 + baseline | 701-712 | 144 (84 new) | about 16 h |
+| `stage-a-addendum.toml` | A, post-review | 12 vehicles, spread speeds | 18 + baseline | 501-512 | 228 (36 new) | about 7 h |
+| `stage-b-addendum.toml` | B, post-review | 12 vehicles, spread speeds | 7 + baseline | 701-712 | 96 (24 new) | about 4.5 h |
+| `stage-c-addendum.toml` | C, post-review | 12 vehicles, spread speeds | 23 + baseline | 701-712 | 288 (108 new) | about 20 h |
 | `quick.toml` | smoke test | 12 vehicles, spread speeds | 1 + baseline | 701 | 2 | about 25 min |
 
 Each run is 10 minutes of simulated driving plus start-up and collection, one run at a time.
+The addendum plans' "new" runs are those left once the published runs are in the directory;
+[post-review addendum](addendum.md) has the commands.
 
 ```bash
 sim/vnapctl sweep runs/stage-a --plan sim/plans/stage-a.toml --dry-run   # the runs and the time

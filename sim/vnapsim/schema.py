@@ -149,7 +149,9 @@ SCENARIO_SCHEMA = {
                                           "offset in [0, interval) drawn from the mobility seed, the same for every station)",
                                           "fixed", ["fixed", "random"]),
                             "stations": {"type": "array", "items": {"type": "integer"},
-                                         "description": "station IDs (default: all with pseudonyms)"}}},
+                                         "description": "station IDs (default: all with pseudonyms)"},
+                            "image": _str("image of the control broker and the event client, which must exist (default: "
+                                          "built from sim/images/pseudo-ctl, tagged by the digest of its sources)", **ADMIN)}},
                         "dynamic_mix_zone": {
                             "type": "object", "additionalProperties": False,
                             "description": "a mix zone that travels with the vehicles: a change when enough are near each other",

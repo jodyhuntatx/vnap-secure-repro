@@ -48,7 +48,9 @@ actions. Rejected events:
 
 **Event client** (`vnap-pseudo-ctl` image, container `pseudo-client`). Its scenario settings are
 under `[control.client]`: `mode` = `periodic` (`interval`), `random` (`min_interval`,
-`max_interval`), `once` (`delay`, `index`) or `manual`; `stations`. By hand:
+`max_interval`), `once` (`delay`, `index`) or `manual`; `stations`; `image`, to run a given
+`vnap-pseudo-ctl` image for the broker and the client instead of the one built from the
+sources (e.g. stage A's `vnap-pseudo-ctl:5f0b323ea71cce33`, from the release's Docker images). By hand:
 
 ```bash
 docker exec pseudo-client change 2          # station 2: next pseudonym

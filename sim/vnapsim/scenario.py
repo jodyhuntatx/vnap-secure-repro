@@ -102,7 +102,7 @@ def policy_violations(data, policy, schema=None, path="", out=None):
                 continue
             if key == "env" and isinstance(value, dict) and set(value) <= set(policy["allowed_env"]):
                 continue
-            hint = (f" (approved: {', '.join(policy['approved_images'])})" if key == "image" else
+            hint = (f" (approved: {', '.join(policy['approved_images'])})" if key == "image" and not path else
                     f" (allowed: {', '.join(policy['allowed_env'])})" if key == "env" else "")
             out.append(f"{where}: only administrators may set this{hint}")
         elif mark.get("assigned"):
@@ -470,7 +470,8 @@ def load_scenario(ref, sets=(), instance=0, role="admin", policy=None, service_s
                        "min_interval": client.get("min_interval", 10), "max_interval": client.get("max_interval", 60),
                        "count": client.get("count", 0), "delay": client.get("delay", 5), "index": client.get("index"),
                        "phase": client.get("phase", "fixed"),
-                       "stations": client.get("stations") or [s["station_id"] for s in stations if s.get("pseudonyms")]},
+                       "stations": client.get("stations") or [s["station_id"] for s in stations if s.get("pseudonyms")],
+                       "image": client.get("image")},
             "auth": auth,
         }
         if ctl_subnet:

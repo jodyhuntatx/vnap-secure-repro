@@ -262,6 +262,10 @@ def scenario_up(sc, dry_run=False, wait=30.0, claimed=None, limits=None):
     if not dry_run:
         if subprocess.run(["docker", "image", "inspect", sc["image"]], capture_output=True).returncode != 0:
             raise ScenarioError(f"image {sc['image']} not found (build it with docker-build.sh)")
+        pinned = sc["control"] and sc["control"]["client"]["image"]
+        if pinned and subprocess.run(["docker", "image", "inspect", pinned], capture_output=True).returncode != 0:
+            raise ScenarioError(f"control.client.image {pinned} not found (scripts/reference/fetch-raw.sh images loads "
+                                "the study's images)")
 
     secret_env = {}
     if sc["control"] and sc["control"]["auth"]:
@@ -303,7 +307,8 @@ def scenario_up(sc, dry_run=False, wait=30.0, claimed=None, limits=None):
             r.created_containers.append(ev["name"])
         c = sc["control"]
         if c:
-            ctl_image = ensure_image(r, CTL_IMAGE, "pseudo-ctl")
+            # a pinned image (control.client.image) runs as it is; otherwise the one built from the sources
+            ctl_image = c["client"]["image"] or ensure_image(r, CTL_IMAGE, "pseudo-ctl")
             if not dry_run:
                 progress(f"starting the control broker {c['broker']['name']} ...")
             auth_args = ["-e", "CONTROL_USERNAME", "-e", "CONTROL_PASSWORD"] if c["auth"] else []

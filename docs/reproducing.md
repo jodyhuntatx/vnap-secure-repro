@@ -102,5 +102,8 @@ check of the same kind: one seed of one stage C policy and the baseline.
   (`make reanalyse` shows it). Stage A was first analysed with an earlier version of the
   per-run analysis; analysed again with this version its frontier, means and intervals are
   the same, and the published files are those of this version.
+- **Post-review addendum:** the 3-vehicle mix zone and stage C's dynamic mix zone were run
+  after review, with their own plans, beside the published results
+  ([post-review addendum](addendum.md)).
 - **New runs record their provenance:** `run.json` holds the repository commit and every
   container's image ID.

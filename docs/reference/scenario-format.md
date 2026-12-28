@@ -111,6 +111,8 @@ min_vehicles = 2                  # optional (default 1): change only once this 
 mode = "periodic"                 # periodic | random | once | manual
 interval = 30                     # periodic; random uses min_interval/max_interval; once uses delay/index
 stations = [2]                    # default: all stations with a pseudonym pool
+image = "vnap-pseudo-ctl:5f0b323ea71cce33"   # optional, admin: run this image (it must exist) for the
+                                  # broker and the client instead of the one built from sim/images/pseudo-ctl
 
 [eavesdropper]                    # optional passive tracking attacker on the message network
 ip = "192.168.98.99"              # default: host .99 of the network

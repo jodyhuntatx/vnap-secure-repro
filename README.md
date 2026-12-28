@@ -50,6 +50,11 @@ what each level shows and what exactly was run.
 | B, across densities | `sim/plans/stage-b.toml` | 5 policies at 4, 8 and 12 vehicles, equal and spread speeds | 432 |
 | C, short silences | `sim/plans/stage-c.toml` | silent periods of 0.5 to 3 s | 144 |
 
+After review, the 3-vehicle mix zone was added to every stage and the dynamic mix zone to
+stage C, at 12 vehicles with spread speeds: a [post-review addendum](docs/addendum.md) with its
+own plans (`sim/plans/stage-*-addendum.toml`), beside the published results, which it leaves
+unchanged.
+
 The published results are in [`reference-results/`](docs/reference-data.md); the raw runs
 (about 6 GB) and the exact Docker images are assets of the `v1.0` release.
 
@@ -95,7 +100,8 @@ the patch set over it. [Architecture](docs/architecture.md) has the whole pictur
 ## Documentation
 
 - **Getting started:** [installation](docs/installation.md), [running](docs/running.md),
-  [reproducing](docs/reproducing.md), [reference data](docs/reference-data.md).
+  [reproducing](docs/reproducing.md), [reference data](docs/reference-data.md),
+  [post-review addendum](docs/addendum.md).
 - **How it works:** [architecture](docs/architecture.md), [build](docs/build.md),
   [vnapctl](docs/vnapctl.md), [troubleshooting](docs/troubleshooting.md),
   [certificates](docs/certificates.md).
