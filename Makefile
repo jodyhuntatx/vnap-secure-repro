@@ -50,8 +50,8 @@ reanalyse:
 # matplotlib at the pinned version (scripts/figures/requirements.txt), so the figures come out byte for byte
 figures: figures-deps
 	@for f in scripts/figures/*.py; do $(FIGURES_PY) $$f > /dev/null || exit 1; done
-	@status=0; for f in runs/figures/*.png; do \
-	  if cmp -s $$f reference-results/figures/$$(basename $$f); then echo "$$f: the same as published"; \
+	@status=0; for r in reference-results/figures/*.png; do f=runs/figures/$$(basename $$r); \
+	  if cmp -s $$f $$r; then echo "$$f: the same as published"; \
 	  else echo "$$f: differs from reference-results/figures/"; status=1; fi; done; exit $$status
 
 figures-deps:
